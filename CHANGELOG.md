@@ -5,6 +5,7 @@ CHANGELOG
 -----
 
 * Disable the search engine choice screen by default in Chrome
+* Make Chrome's clicks that start a navigation wait for it again, by disabling `DeferRendererTasksAfterInput`
 
 2.3.0
 -----

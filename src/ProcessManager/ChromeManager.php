@@ -101,6 +101,10 @@ final class ChromeManager implements BrowserManagerInterface
         // EU/EEA), which otherwise pops up and blocks automated interactions
         $args[] = '--disable-search-engine-choice-screen';
 
+        // Since ChromeDriver 134, a click that starts a navigation (e.g. submitting a form) can return before
+        // the navigation begins: https://issues.chromium.org/issues/402796660
+        $args[] = '--disable-features=DeferRendererTasksAfterInput';
+
         // Enable the headless mode unless PANTHER_NO_HEADLESS is defined
         if (!filter_var($_SERVER['PANTHER_NO_HEADLESS'] ?? false, \FILTER_VALIDATE_BOOLEAN)) {
             $args[] = '--headless';
