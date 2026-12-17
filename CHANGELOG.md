@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+Unreleased
+----------
+
+* Keep failure screenshots for named data sets in the configured artifact directory with portable filenames
+
 2.5.0
 -----
 
