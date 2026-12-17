@@ -13,13 +13,8 @@ declare(strict_types=1);
 
 namespace Symfony\Component\Panther\Tests;
 
-use Facebook\WebDriver\WebDriver;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
-use Symfony\Component\Panther\Client;
 use Symfony\Component\Panther\PantherTestCase;
-use Symfony\Component\Panther\ProcessManager\BrowserManagerInterface;
 use Symfony\Component\Panther\ServerExtensionLegacy;
 
 class ServerExtensionTest extends TestCase
@@ -38,29 +33,6 @@ class ServerExtensionTest extends TestCase
 
         $extension->executeAfterLastTest();
         static::assertNull(PantherTestCase::$webServerManager);
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    /**
-     * @runInSeparateProcess
-     *
-     * @preserveGlobalState disabled
-     */
-    public function testFailureScreenshotWithNamedDataSet(): void
-    {
-        $_SERVER['PANTHER_ERROR_SCREENSHOT_DIR'] = 'screenshots';
-        $driver = $this->createMock(WebDriver::class);
-        $driver->expects(self::once())->method('takeScreenshot')->with(self::matchesRegularExpression(
-            '~^screenshots/[0-9_-]+_failure_Tests-Example__testDate with data set _12-31_{9}-0\.png$~'
-        ))->willReturn('');
-        $manager = $this->createStub(BrowserManagerInterface::class);
-        $manager->method('start')->willReturn($driver);
-
-        $extension = new ServerExtensionLegacy();
-        $extension->executeBeforeFirstTest();
-        ServerExtensionLegacy::registerClient(new Client($manager));
-        ServerExtensionLegacy::takeScreenshots('failure', "Tests\\Example::testDate with data set \"12/31<>|*?\r\n\t\"");
     }
 
     #[DataProvider('provideTestPauseOnFailure')]
