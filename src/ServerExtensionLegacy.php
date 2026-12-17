@@ -74,12 +74,15 @@ class ServerExtensionLegacy
             return;
         }
 
+        $test = str_replace(['/', '\\'], '-', $test);
+        $test = preg_replace('/[<>:"|?*\x00-\x1f]/', '_', $test);
+
         foreach (self::$registeredClients as $i => $client) {
             $screenshotPath = \sprintf('%s/%s_%s_%s-%d.png',
                 $_SERVER['PANTHER_ERROR_SCREENSHOT_DIR'],
                 date('Y-m-d_H-i-s'),
                 $type,
-                strtr($test, ['\\' => '-', ':' => '_']),
+                $test,
                 $i
             );
             $client->takeScreenshot($screenshotPath);
