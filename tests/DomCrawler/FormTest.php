@@ -77,6 +77,19 @@ class FormTest extends TestCase
     /**
      * @dataProvider clientFactoryProvider
      */
+    public function testGetValuesSkipsUncheckedRadioButtons(callable $clientFactory): void
+    {
+        $crawler = $this->request($clientFactory, '/form.html');
+        $form = $crawler->filter('#another-form')->form();
+
+        $this->assertSame(['j1' => ''], $form->getValues());
+        $this->assertSame(['j1' => ''], $form->getPhpValues());
+    }
+
+    #[DataProvider('clientFactoryProvider')]
+    /**
+     * @dataProvider clientFactoryProvider
+     */
     public function testFormFields(callable $clientFactory): void
     {
         $crawler = $this->request($clientFactory, '/form.html');
