@@ -129,7 +129,10 @@ final class Form extends BaseForm
                 continue;
             }
 
-            $value = $this->getValue($element);
+            if (null === $value = $this->getValue($element)) {
+                // Radio button groups and selects without a selected option have no value
+                continue;
+            }
 
             $isArrayElement = \is_array($value) && '[]' === substr($name, -2);
             if ($isArrayElement) {
@@ -314,7 +317,7 @@ final class Form extends BaseForm
     }
 
     /**
-     * @return string|array
+     * @return string|array|null
      */
     private function getValue(WebDriverElement $element)
     {
@@ -327,7 +330,11 @@ final class Form extends BaseForm
         }
 
         if (!$webDriverSelect->isMultiple()) {
-            $selectedOption = $webDriverSelect->getFirstSelectedOption();
+            try {
+                $selectedOption = $webDriverSelect->getFirstSelectedOption();
+            } catch (NoSuchElementException) {
+                return null;
+            }
 
             return $selectedOption->getAttribute('value') ?? $selectedOption->getText();
         }

@@ -5,6 +5,7 @@ CHANGELOG
 -----
 
 * Disable the search engine choice screen by default in Chrome
+* Fix `Form::getValues()` and `Form::getPhpValues()` throwing when a radio button group has no checked button
 
 2.3.0
 -----
