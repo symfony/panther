@@ -125,7 +125,7 @@ final class Form extends BaseForm
             $name = $element->getAttribute('name');
             $type = $element->getAttribute('type');
 
-            if ('file' === $type) {
+            if ('file' === $type || !$element->isEnabled()) {
                 continue;
             }
 

@@ -140,6 +140,19 @@ class FormTest extends TestCase
     /**
      * @dataProvider clientFactoryProvider
      */
+    public function testGetValuesDoesNotContainDisabledFields(callable $clientFactory): void
+    {
+        $crawler = $this->request($clientFactory, '/form.html');
+        $form = $crawler->filter('#disabled-form')->form();
+
+        $this->assertSame(['d1' => 'enabled'], $form->getValues());
+        $this->assertSame(self::$baseUri.'/form-handle.php?d1=enabled', $form->getUri());
+    }
+
+    #[DataProvider('clientFactoryProvider')]
+    /**
+     * @dataProvider clientFactoryProvider
+     */
     public function testGetValuesDoesNotContainFiles(callable $clientFactory): void
     {
         $crawler = $this->request($clientFactory, '/form.html');

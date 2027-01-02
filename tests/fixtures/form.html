@@ -70,6 +70,19 @@
     <input type="checkbox" name="z1[]" value="0">
 </form>
 
+<form id="disabled-form" action="form-handle.php" method="GET">
+    <input name="d1" value="enabled">
+    <input name="d2" value="disabled" disabled>
+    <textarea name="d3" disabled>disabled</textarea>
+    <select name="d4" disabled>
+        <option value="d4a">A</option>
+    </select>
+    <input type="checkbox" name="d5" value="d5a" checked disabled>
+    <fieldset disabled>
+        <input name="d6" value="disabled">
+    </fieldset>
+</form>
+
 <form id="zero-form-radio" action="form-handle.php" method="GET">
     <input type="radio" name="z2" value="z2a">
     <input type="radio" name="z2" value="0">

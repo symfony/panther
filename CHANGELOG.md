@@ -5,6 +5,7 @@ CHANGELOG
 -----
 
 * Disable the search engine choice screen by default in Chrome
+* Fix `Form::getValues()` and `Form::getPhpValues()` returning disabled fields
 
 2.3.0
 -----
